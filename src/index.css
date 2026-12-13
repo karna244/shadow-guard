@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100%;
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="menuitem"],
+  [role="slider"],
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Layered architectural shadow system */
+.shadow-elevated {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.dark .shadow-elevated {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 14px 34px -6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(148, 163, 184, 0.1);
+}
+
+.shadow-elevated-hover {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-elevated-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.06),
+    0 18px 36px -8px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+.dark .shadow-elevated-hover:hover {
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.45),
+    0 20px 44px -10px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(59, 130, 246, 0.3);
+}
+
+.shadow-floating {
+  box-shadow:
+    0 12px 32px -4px rgba(15, 23, 42, 0.14),
+    0 4px 12px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.dark .shadow-floating {
+  box-shadow:
+    0 18px 48px -6px rgba(0, 0, 0, 0.75),
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.14);
+}
+
+/* Tactile shake animations for validation errors & critical risk alerts */
+@keyframes sg-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-5px); }
+  60% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes sg-micro-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 0, 0); }
+  40% { transform: translate3d(4px, 0, 0); }
+  60% { transform: translate3d(-3px, 0, 0); }
+  80% { transform: translate3d(2px, 0, 0); }
+}
+
+.animate-shake {
+  animation: sg-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-micro-shake {
+  animation: sg-micro-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-interactive {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.tool-interactive:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow:
+    0 10px 26px -6px rgba(37, 99, 235, 0.18),
+    0 4px 12px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(59, 130, 246, 0.25);
+}
+
+.dark .tool-interactive:hover {
+  box-shadow:
+    0 14px 32px -6px rgba(37, 99, 235, 0.32),
+    0 6px 16px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+.tool-interactive:active {
+  transform: scale(1.03);
+}
+
+/* Strictly honor system and user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-shake,
+  .animate-micro-shake {
+    animation: none !important;
+  }
+  .shadow-elevated-hover:hover,
+  .tool-interactive:hover,
+  .tool-interactive:active {
+    transform: none !important;
+  }
+}
+
+.reduced-motion .animate-shake,
+.reduced-motion .animate-micro-shake {
+  animation: none !important;
+}
+
+.reduced-motion .shadow-elevated-hover:hover,
+.reduced-motion .tool-interactive:hover,
+.reduced-motion .tool-interactive:active {
+  transform: none !important;
+}

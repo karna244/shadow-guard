@@ -1,0 +1,38 @@
+services:
+  shadowguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shadowguard-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/shadowguard}
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-shadowguard-secret}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+    volumes:
+      - shadowguard_data:/app/.data
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  mongo:
+    image: mongo:7-alpine
+    container_name: shadowguard-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  shadowguard_data:
+  mongo_data:

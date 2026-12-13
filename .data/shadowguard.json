@@ -1,0 +1,327 @@
+{
+  "users": [],
+  "tools": [
+    {
+      "name": "Claude Enterprise",
+      "vendor": "Anthropic",
+      "category": "General LLM",
+      "status": "approved",
+      "riskLevel": "low",
+      "guidance": "Zero-data-retention enterprise workspace enabled. Approved for internal synthesis and code review after removing credentials.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_zxg0j5"
+    },
+    {
+      "name": "GitHub Copilot Business",
+      "vendor": "GitHub",
+      "category": "Code Assistant",
+      "status": "approved",
+      "riskLevel": "low",
+      "guidance": "Approved inside managed IDE profiles. Public code suggestions filter enabled; never paste production .env files.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_l097ha"
+    },
+    {
+      "name": "Gemini for Workspace",
+      "vendor": "Google Cloud",
+      "category": "Productivity Suite",
+      "status": "approved",
+      "riskLevel": "low",
+      "guidance": "Covered under enterprise Workspace DLP boundary. Approved for drafting documents and summarizing internal meetings.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_ztvf5r"
+    },
+    {
+      "name": "ChatGPT Free / Plus",
+      "vendor": "OpenAI",
+      "category": "Public LLM",
+      "status": "restricted",
+      "riskLevel": "medium",
+      "guidance": "Personal consumer accounts lack audit logging. Redact all customer PII, API keys, and source code before prompting.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_18fgtk"
+    },
+    {
+      "name": "Microsoft Copilot (Personal)",
+      "vendor": "Microsoft",
+      "category": "Public LLM",
+      "status": "restricted",
+      "riskLevel": "medium",
+      "guidance": "Use corporate Entra ID session only. Personal browser sessions are restricted from internal roadmap or financial context.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_vdemim"
+    },
+    {
+      "name": "Perplexity Public",
+      "vendor": "Perplexity AI",
+      "category": "Research Search",
+      "status": "restricted",
+      "riskLevel": "medium",
+      "guidance": "Permitted for public market research queries only. Uploading internal PDFs or spreadsheets is prohibited.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_5ud4p0"
+    },
+    {
+      "name": "DeepSeek Web Chat",
+      "vendor": "DeepSeek",
+      "category": "Public LLM",
+      "status": "blocked",
+      "riskLevel": "high",
+      "guidance": "Blocked on corporate network due to cross-border data residency and model training retention terms.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_i4mxgx"
+    },
+    {
+      "name": "Unverified PDF Summarizers",
+      "vendor": "Various",
+      "category": "Document Utility",
+      "status": "blocked",
+      "riskLevel": "high",
+      "guidance": "Blocked. Consumer PDF AI sites frequently cache uploaded contracts, Aadhaar/PAN records, and financial statements.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_x0nbqe"
+    },
+    {
+      "name": "Midjourney Discord Bot",
+      "vendor": "Midjourney",
+      "category": "Image Generation",
+      "status": "restricted",
+      "riskLevel": "medium",
+      "guidance": "Approved only for Marketing concept exploration. Do not upload unreleased product schematics or client photos.",
+      "updatedAt": "2026-12-13T13:28:46.751Z",
+      "id": "tool_mxlvqm5b_ke88n0"
+    }
+  ],
+  "incidents": [
+    {
+      "reporterId": "seed_emp_1",
+      "reporterName": "Aarav Mehta",
+      "department": "Engineering",
+      "toolName": "ChatGPT Free / Plus",
+      "dataCategory": "Database URL & API Key",
+      "severity": "critical",
+      "status": "investigating",
+      "summary": "Pasted staging MongoDB connection string and Stripe test secret into personal browser session while debugging timeout.",
+      "createdAt": "2026-12-12T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_zp0g1k"
+    },
+    {
+      "reporterId": "seed_emp_2",
+      "reporterName": "Elena Rostova",
+      "department": "Finance",
+      "toolName": "Unverified PDF Summarizers",
+      "dataCategory": "PAN & Financial Ledger",
+      "severity": "high",
+      "status": "open",
+      "summary": "Uploaded quarterly vendor reconciliation sheet containing PAN numbers and bank routing details to third-party PDF AI tool.",
+      "createdAt": "2026-12-11T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_ssklwu"
+    },
+    {
+      "reporterId": "seed_emp_3",
+      "reporterName": "Marcus Vance",
+      "department": "Human Resources",
+      "toolName": "ChatGPT Free / Plus",
+      "dataCategory": "Aadhaar & Employee PII",
+      "severity": "high",
+      "status": "open",
+      "summary": "Shared onboarding verification table containing candidate emails, phone numbers, and masked Aadhaar digits for formatting.",
+      "createdAt": "2026-12-09T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_dpv0cr"
+    },
+    {
+      "reporterId": "seed_emp_4",
+      "reporterName": "Priya Nair",
+      "department": "Legal",
+      "toolName": "Perplexity Public",
+      "dataCategory": "Confidential M&A Clause",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "Checked wording of draft NDA marked Strictly Confidential; access revoked and document rotated.",
+      "createdAt": "2026-12-07T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_p7v2o8"
+    },
+    {
+      "reporterId": "seed_emp_5",
+      "reporterName": "Daniel Kim",
+      "department": "Engineering",
+      "toolName": "DeepSeek Web Chat",
+      "dataCategory": "Source Code & AWS Key",
+      "severity": "critical",
+      "status": "resolved",
+      "summary": "Tested Terraform snippet containing IAM access key ID before network rule triggered; key rotated within 15 minutes.",
+      "createdAt": "2026-12-04T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_skqfjt"
+    },
+    {
+      "reporterId": "seed_emp_6",
+      "reporterName": "Sofia Alvarez",
+      "department": "Sales",
+      "toolName": "ChatGPT Free / Plus",
+      "dataCategory": "Customer Contact List",
+      "severity": "medium",
+      "status": "resolved",
+      "summary": "Pasted 40 enterprise prospect email addresses and phone numbers to draft outreach cadence.",
+      "createdAt": "2026-12-01T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_h1grbk"
+    },
+    {
+      "reporterId": "seed_emp_7",
+      "reporterName": "Liam OConnor",
+      "department": "Operations",
+      "toolName": "Microsoft Copilot (Personal)",
+      "dataCategory": "Internal Pricing Sheet",
+      "severity": "low",
+      "status": "resolved",
+      "summary": "Used personal browser profile to summarize internal vendor discount structure.",
+      "createdAt": "2026-11-27T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_0j328i"
+    },
+    {
+      "reporterId": "seed_emp_8",
+      "reporterName": "Nadia Patel",
+      "department": "Engineering",
+      "toolName": "ChatGPT Free / Plus",
+      "dataCategory": "JWT Secret & Config",
+      "severity": "high",
+      "status": "investigating",
+      "summary": "Shared Express middleware snippet with hardcoded bearer token during incident postmortem.",
+      "createdAt": "2026-11-23T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_kr9qw0"
+    },
+    {
+      "reporterId": "seed_emp_9",
+      "reporterName": "Hannah Brooks",
+      "department": "Marketing",
+      "toolName": "Midjourney Discord Bot",
+      "dataCategory": "Unreleased Product Brief",
+      "severity": "low",
+      "status": "resolved",
+      "summary": "Included internal codename and launch date in public Discord prompt channel.",
+      "createdAt": "2026-11-19T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_t7xeb2"
+    },
+    {
+      "reporterId": "seed_emp_10",
+      "reporterName": "Vikram Singh",
+      "department": "Finance",
+      "toolName": "Unverified PDF Summarizers",
+      "dataCategory": "Corporate Card Billing",
+      "severity": "critical",
+      "status": "resolved",
+      "summary": "Uploaded expense audit CSV containing full corporate card numbers; card batch reissued.",
+      "createdAt": "2026-11-16T13:28:46.751Z",
+      "id": "inc_mxlvqm5b_jfuzkn"
+    }
+  ],
+  "scans": [
+    {
+      "id": "scan_mxm5nwfd_l1d7so",
+      "department": "Public Preview",
+      "score": 36,
+      "severity": "medium",
+      "findingTypes": [
+        "api_key"
+      ],
+      "createdAt": "2026-12-13T18:06:36.265Z"
+    },
+    {
+      "id": "scan_mxm25ymx_yip2dg",
+      "department": "Public Preview",
+      "score": 64,
+      "severity": "high",
+      "findingTypes": [
+        "database_url",
+        "pan"
+      ],
+      "createdAt": "2026-12-13T16:28:40.473Z"
+    },
+    {
+      "id": "scan_mxlvqqc7_trfdwl",
+      "department": "Public Preview",
+      "score": 100,
+      "severity": "critical",
+      "findingTypes": [
+        "database_url",
+        "api_key",
+        "pan",
+        "confidential"
+      ],
+      "createdAt": "2026-12-13T13:28:52.183Z"
+    },
+    {
+      "department": "Engineering",
+      "score": 82,
+      "severity": "critical",
+      "findingTypes": [
+        "database_url",
+        "api_key"
+      ],
+      "createdAt": "2026-12-12T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_9jirqm"
+    },
+    {
+      "department": "Finance",
+      "score": 64,
+      "severity": "high",
+      "findingTypes": [
+        "card_number",
+        "pan"
+      ],
+      "createdAt": "2026-12-11T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_8blpbs"
+    },
+    {
+      "department": "Human Resources",
+      "score": 48,
+      "severity": "high",
+      "findingTypes": [
+        "aadhaar",
+        "email"
+      ],
+      "createdAt": "2026-12-10T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_6gg01c"
+    },
+    {
+      "department": "Legal",
+      "score": 25,
+      "severity": "medium",
+      "findingTypes": [
+        "confidential"
+      ],
+      "createdAt": "2026-12-08T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_q95c31"
+    },
+    {
+      "department": "Sales",
+      "score": 14,
+      "severity": "low",
+      "findingTypes": [
+        "email",
+        "phone"
+      ],
+      "createdAt": "2026-12-06T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_2vg6bf"
+    },
+    {
+      "department": "Engineering",
+      "score": 0,
+      "severity": "safe",
+      "findingTypes": [],
+      "createdAt": "2026-12-05T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_wkl79h"
+    },
+    {
+      "department": "Operations",
+      "score": 36,
+      "severity": "medium",
+      "findingTypes": [
+        "password"
+      ],
+      "createdAt": "2026-12-02T13:28:46.752Z",
+      "id": "scan_mxlvqm5c_ue0e6i"
+    }
+  ],
+  "adminActions": [],
+  "safeShares": []
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ShadowGuard",
+  "description": "Enterprise shadow AI governance platform featuring prompt leak detection, AI tool policy enforcement, incident reporting, and risk analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
